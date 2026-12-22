@@ -467,7 +467,7 @@ Panel {
     focusTarget: keys
     padding: 0
     contentWidth: popup.fittedContentWidth(Style.space(620))
-    contentHeight: popup.fittedContentHeight(Math.max(nav.implicitHeight, detail.implicitHeight + Style.space(48)), Style.space(820))
+    contentHeight: popup.fittedContentHeight(Math.max(nav.implicitHeight + settingsButton.implicitHeight + Style.space(32), detail.implicitHeight + Style.space(48)), Style.space(820))
 
     PanelKeyCatcher {
       id: keys
@@ -494,36 +494,12 @@ Panel {
         leftPadding: Style.space(12)
         rightPadding: Style.space(12)
         spacing: Style.space(4)
-        Item {
-          width: nav.width - nav.leftPadding - nav.rightPadding
-          readonly property bool stacked: settingsButton.visible
-            && heading.implicitWidth + Style.space(8) + settingsButton.implicitWidth > width
-          implicitHeight: (stacked ? heading.height + Style.space(4) + settingsButton.height
-            : Math.max(heading.height, settingsButton.visible ? settingsButton.height : 0)) + Style.space(14)
-          Text {
-            id: heading
-            text: "Studio"
-            leftPadding: Style.space(10)
-            color: root.fg; font.family: root.family; font.pixelSize: Style.space(20); font.weight: Font.Light
-            renderType: Text.NativeRendering
-          }
-          Button {
-            id: settingsButton
-            anchors.right: parent.right
-            y: parent.stacked ? heading.height + Style.space(4) : (heading.height - height) / 2
-            text: PebbleText.t("Settings ↗")
-            fontFamily: root.family
-            fontSize: Style.space(12)
-            foreground: root.accent
-            horizontalPadding: Style.space(5)
-            verticalPadding: Style.space(3)
-            radius: Geometry.DesktopShape.control(Style.space(8))
-            focusable: true
-            Accessible.role: Accessible.Button
-            Accessible.name: PebbleText.t("Open Settings")
-            Accessible.onPressAction: clicked()
-            onClicked: root.openFull("denon.settings")
-          }
+        Text {
+          text: "Studio"
+          leftPadding: Style.space(10)
+          bottomPadding: Style.space(14)
+          color: root.fg; font.family: root.family; font.pixelSize: Style.space(20); font.weight: Font.Light
+          renderType: Text.NativeRendering
         }
         Repeater {
           model: root.pages
@@ -554,6 +530,24 @@ Panel {
               } }
           }
         }
+      }
+      Button {
+        id: settingsButton
+        x: nav.leftPadding
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Style.space(16)
+        text: PebbleText.t("Settings ↗")
+        fontFamily: root.family
+        fontSize: Style.space(12)
+        foreground: root.accent
+        horizontalPadding: Style.space(10)
+        verticalPadding: Style.space(3)
+        radius: Geometry.DesktopShape.control(Style.space(8))
+        focusable: true
+        Accessible.role: Accessible.Button
+        Accessible.name: PebbleText.t("Open Settings")
+        Accessible.onPressAction: clicked()
+        onClicked: root.openFull("denon.settings")
       }
       Rectangle { x: nav.width; width: 1; height: parent.height; color: root.hair }
 
