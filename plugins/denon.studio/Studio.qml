@@ -496,7 +496,10 @@ Panel {
         spacing: Style.space(4)
         Item {
           width: nav.width - nav.leftPadding - nav.rightPadding
-          implicitHeight: Math.max(heading.implicitHeight, settingsButton.visible ? settingsButton.implicitHeight : 0) + Style.space(14)
+          readonly property bool stacked: settingsButton.visible
+            && heading.implicitWidth + Style.space(8) + settingsButton.implicitWidth > width
+          implicitHeight: (stacked ? heading.height + Style.space(4) + settingsButton.height
+            : Math.max(heading.height, settingsButton.visible ? settingsButton.height : 0)) + Style.space(14)
           Text {
             id: heading
             text: "Studio"
@@ -507,7 +510,7 @@ Panel {
           Button {
             id: settingsButton
             anchors.right: parent.right
-            anchors.verticalCenter: heading.verticalCenter
+            y: parent.stacked ? heading.height + Style.space(4) : (heading.height - height) / 2
             text: PebbleText.t("Settings ↗")
             fontFamily: root.family
             fontSize: Style.space(12)

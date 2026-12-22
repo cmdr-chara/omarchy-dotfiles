@@ -432,7 +432,7 @@ Column {
         spacing: 12
         Rectangle {
           id: stage
-          width: parent.width - 176 - 12
+          width: parent.width - compareControls.width - parent.spacing
           height: 112
           radius: Kit.SgTheme.radius
           clip: true
@@ -480,7 +480,8 @@ Column {
           }
         }
         Column {
-          width: 176
+          id: compareControls
+          width: Math.max(176, compareButton.implicitWidth)
           anchors.verticalCenter: parent.verticalCenter
           spacing: 8
           Kit.SgButton {
@@ -500,6 +501,7 @@ Column {
           Text {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
             text: PebbleText.t("Holding shows stock motion")
             color: Kit.SgTheme.faint
             font.family: Kit.SgTheme.font
